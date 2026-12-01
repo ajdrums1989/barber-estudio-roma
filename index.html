@@ -304,6 +304,50 @@
       margin-bottom: 12px;
     }
 
+    .pm-box {
+      background: #131b29;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pm-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--info);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(154, 164, 184, 0.22);
+      font-size: 0.86rem;
+    }
+
+    .pm-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .pm-alert {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde68a;
+      font-size: 0.8rem;
+    }
+
     .check-row {
       display: flex;
       align-items: flex-start;
@@ -559,8 +603,8 @@
     <!-- AGENDA DE CITAS -->
     <section id="sec-citas" class="section">
       <div class="hero">
-        <h2>Agenda de Citas y Autorización WhatsApp</h2>
-        <p>Selecciona tu servicio, modalidad (en local o a domicilio), fecha, hora y acepta las políticas para enviar a WhatsApp.</p>
+        <h2>Agenda de Citas y Pago Móvil Previo</h2>
+        <p>Para apartar tu turno se realiza el pago previo por Pago Móvil y envías el capture por WhatsApp para confirmar.</p>
       </div>
 
       <div class="grid-2">
@@ -619,8 +663,42 @@
 
             <div class="summary-box" id="pricePreviewBox"></div>
 
+            <!-- DATOS Y RECOMENDACIONES DE PAGO MÓVIL -->
+            <div class="pm-box">
+              <div class="pm-title">
+                <span>Datos para Pago Móvil (Apartado de Cita)</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyPagoMovilData()">Copiar datos</button>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Banco:</span>
+                <strong id="pmBankDisplay">Banco de Venezuela (BDV)</strong>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Teléfono:</span>
+                <strong id="pmPhoneDisplay">04246424914</strong>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Cédula (CI):</span>
+                <strong id="pmCiDisplay">19808932</strong>
+              </div>
+              <div class="pm-alert">
+                <strong>Importante para apartar tu cita:</strong> Debes realizar el pago por Pago Móvil <strong>antes de apartar el turno</strong> y enviar el <strong>capture del comprobante</strong> por WhatsApp junto con tu autorización. Sin capture enviado, la cita queda sujeta a disponibilidad.
+              </div>
+            </div>
+
+            <label for="cliPaymentRef">Referencia o nota del Pago Móvil (opcional)</label>
+            <input id="cliPaymentRef" type="text" placeholder="Ej. Ref. 123456 · Enviaré capture por WhatsApp" />
+
+            <div class="check-row">
+              <input id="acceptCaptureSent" type="checkbox" required />
+              <label for="acceptCaptureSent" style="margin:0; color:var(--text);">
+                Confirmo que realizaré el pago previo por Pago Móvil y <strong>enviaré el capture del pago por WhatsApp</strong> para apartar mi cita.
+              </label>
+            </div>
+
             <div class="policy-box">
-              <strong>Condiciones de autorización:</strong>
+              <strong>Condiciones de autorización y pago:</strong>
+              <br />• <strong>Pago previo obligatorio:</strong> los turnos se apartan con pago previo por Pago Móvil y envío de capture por WhatsApp.
               <br />• Puntualidad: se mantiene el turno hasta 10 minutos después de la hora acordada.
               <br />• Cancelaciones o reprogramaciones: avisar con anticipación por WhatsApp.
               <br />• Membresía VIP ($13/mes, cupo de 10 personas): aplica beneficio de 4 cortes al mes de <strong>lunes a jueves</strong> con previa cita en el local. Viernes a domingo, cortes extra o domicilio aplican tarifa regular/adicional.
@@ -634,7 +712,7 @@
             </div>
 
             <button type="submit" class="btn btn-whatsapp" style="width:100%;">
-              Registrar y enviar autorización por WhatsApp
+              Apartar cita y enviar capture por WhatsApp
             </button>
           </form>
         </div>
@@ -642,7 +720,7 @@
         <div class="card">
           <h3 style="margin-bottom:10px;">Citas Registradas</h3>
           <p class="stat-sub" style="margin-bottom:12px;">
-            Las horas bloqueadas por administración o ya reservadas en la misma fecha/hora no se duplican.
+            Las horas bloqueadas por administración o ya reservadas en la misma fecha/hora no se duplican. Recuerda validar tu capture por WhatsApp.
           </p>
           <div id="appointmentsList"></div>
         </div>
@@ -670,18 +748,31 @@
             <li>Si agendas viernes, sábado o domingo, agotas tus 4 cortes del mes o pides domicilio, aplica la tarifa correspondiente.</li>
           </ul>
 
+          <div class="pm-box" style="margin-bottom:12px;">
+            <div class="pm-title">
+              <span>Pago Móvil — Membresía VIP</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyPagoMovilData()">Copiar datos</button>
+            </div>
+            <div class="pm-row"><span style="color:var(--muted);">Banco:</span><strong>Banco de Venezuela</strong></div>
+            <div class="pm-row"><span style="color:var(--muted);">Teléfono:</span><strong>04246424914</strong></div>
+            <div class="pm-row"><span style="color:var(--muted);">CI:</span><strong>19808932</strong></div>
+            <div class="pm-alert">
+              Realiza el pago previo y <strong>envía el capture por WhatsApp</strong> para activar o renovar tu cupo VIP.
+            </div>
+          </div>
+
           <label for="vipApplicantName">Tu nombre para solicitar cupo VIP</label>
           <input id="vipApplicantName" type="text" placeholder="Ej. Luis Martínez" />
 
           <div class="check-row">
             <input id="acceptVipPolicy" type="checkbox" />
             <label for="acceptVipPolicy" style="margin:0; color:var(--text);">
-              Acepto las condiciones de la Membresía VIP ($13/mes, cupo de 10, 4 cortes Lun–Jue con previa cita).
+              Acepto las condiciones de la Membresía VIP ($13/mes, cupo de 10, 4 cortes Lun–Jue con previa cita) y enviaré el capture del pago por WhatsApp.
             </label>
           </div>
 
           <button class="btn btn-whatsapp" style="width:100%;" onclick="sendVipWhatsApp()">
-            Solicitar / Reportar Pago VIP ($13) por WhatsApp
+            Solicitar / Enviar Capture VIP por WhatsApp
           </button>
         </div>
 
@@ -716,7 +807,7 @@
         <div class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <h2>Panel de Administración</h2>
-            <p style="margin:0;">Control de cartelera, horarios bloqueados, miembros VIP (máx. 10) y tarjetas virtuales.</p>
+            <p style="margin:0;">Control de cartelera, horarios bloqueados, datos de Pago Móvil, miembros VIP y tarjetas.</p>
           </div>
           <button class="btn btn-secondary btn-sm" onclick="lockAdmin()">Cerrar sesión Admin</button>
         </div>
@@ -794,12 +885,21 @@
             <div id="blockedSlotsList" style="margin-top:10px;"></div>
           </div>
 
-          <!-- Configuración del Estudio -->
+          <!-- Configuración del Estudio y Pago Móvil -->
           <div class="card">
-            <h3 style="margin-bottom:10px;">Ajustes de Barber Estudio Roma</h3>
+            <h3 style="margin-bottom:10px;">Ajustes del Estudio y Pago Móvil</h3>
             <form onsubmit="saveStudioSettings(event)">
               <label for="cfgWhatsapp">WhatsApp del estudio (con código país)</label>
               <input id="cfgWhatsapp" type="text" required />
+
+              <label for="cfgPmBank">Banco Pago Móvil</label>
+              <input id="cfgPmBank" type="text" required />
+
+              <label for="cfgPmPhone">Teléfono Pago Móvil</label>
+              <input id="cfgPmPhone" type="text" required />
+
+              <label for="cfgPmCi">Cédula (CI) Pago Móvil</label>
+              <input id="cfgPmCi" type="text" required />
 
               <label for="cfgAddress">Dirección / Horario visible</label>
               <input id="cfgAddress" type="text" />
@@ -849,12 +949,16 @@
   </nav>
 
   <div class="toast" id="toastBox"></div>
+
   <script>
     const STORAGE_KEY = "barber_estudio_roma_v1";
 
     const DEFAULT_DATA = {
       settings: {
         whatsapp: "584246423914",
+        pmBank: "Banco de Venezuela",
+        pmPhone: "04246424914",
+        pmCi: "19808932",
         address: "Barber Estudio Roma · Atención en local y a domicilio previa cita",
         instagram: "https://instagram.com/",
         tiktok: "https://tiktok.com/",
@@ -938,6 +1042,25 @@
       }, 3000);
     }
 
+    function copyPagoMovilData() {
+      const text = [
+        `Banco: ${state.settings.pmBank}`,
+        `Teléfono: ${state.settings.pmPhone}`,
+        `CI: ${state.settings.pmCi}`
+      ].join("
+");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Datos de Pago Móvil copiados.");
+        }).catch(() => {
+          showToast("Banco: " + state.settings.pmBank + " | Tlf: " + state.settings.pmPhone + " | CI: " + state.settings.pmCi);
+        });
+      } else {
+        showToast("Banco: " + state.settings.pmBank + " | Tlf: " + state.settings.pmPhone + " | CI: " + state.settings.pmCi);
+      }
+    }
+
     function goTab(tabName) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       const target = document.getElementById("sec-" + tabName);
@@ -982,7 +1105,7 @@
       const isVip = document.getElementById("cliIsVip").value === "si";
 
       let total = basePrice + extraFee;
-      let note = "Tarifa estándar.";
+      let note = "Tarifa estándar · Pago previo por Pago Móvil + envío de capture.";
 
       if (isVip) {
         if (mode === "local" && isMonToThu(dateStr)) {
@@ -990,9 +1113,9 @@
           note = "Cubierto por Membresía VIP ($13/mes · Lun–Jue en local, sujeto a cupo mensual de 4 cortes).";
         } else if (mode === "domicilio" && isMonToThu(dateStr)) {
           total = extraFee;
-          note = "Corte cubierto por VIP (Lun–Jue), aplica solo adicional de traslado a domicilio ($" + extraFee + ").";
+          note = "Corte cubierto por VIP (Lun–Jue), aplica adicional de traslado a domicilio ($" + extraFee + ") por Pago Móvil.";
         } else {
-          note = "Viernes a domingo no entra en beneficio VIP Lun–Jue; aplica tarifa regular ($" + total + ").";
+          note = "Viernes a domingo no entra en beneficio VIP Lun–Jue; aplica tarifa regular ($" + total + ") por Pago Móvil.";
         }
       }
 
@@ -1004,7 +1127,7 @@
       const box = document.getElementById("pricePreviewBox");
       box.innerHTML = `
         <strong>Resumen estimado:</strong> ${q.service} (${q.mode === "domicilio" ? "A domicilio" : "En local"})<br/>
-        <strong>Total a pagar:</strong> $${q.total} USD<br/>
+        <strong>Total a pagar por Pago Móvil:</strong> $${q.total} USD<br/>
         <span style="color:var(--muted); font-size:0.82rem;">${q.note}</span>
       `;
     }
@@ -1022,7 +1145,14 @@
       const date = document.getElementById("cliDate").value;
       const time = document.getElementById("cliTime").value;
       const address = document.getElementById("cliAddress").value.trim();
+      const payRef = document.getElementById("cliPaymentRef").value.trim();
+      const captureConfirmed = document.getElementById("acceptCaptureSent").checked;
       const accepted = document.getElementById("acceptPolicy").checked;
+
+      if (!captureConfirmed) {
+        showToast("Debes confirmar el pago previo y envío de capture para apartar tu cita.");
+        return;
+      }
 
       if (!accepted) {
         showToast("Debes aceptar las políticas de cita antes de enviar.");
@@ -1051,7 +1181,8 @@
         time,
         isVip: q.isVip,
         total: q.total,
-        status: "Pendiente",
+        payRef,
+        status: "Pendiente capture",
         authorized: true
       };
 
@@ -1059,7 +1190,7 @@
       saveState();
 
       const msgLines = [
-        "*AUTORIZACIÓN DE CITA — BARBER ESTUDIO ROMA*",
+        "*APARTADO DE CITA + PAGO MÓVIL — BARBER ESTUDIO ROMA*",
         `• Cliente: ${appt.name}`,
         appt.phone ? `• Teléfono: ${appt.phone}` : null,
         `• Servicio: ${appt.service}`,
@@ -1067,31 +1198,36 @@
         appt.mode === "domicilio" ? `• Dirección: ${appt.address}` : null,
         `• Fecha y hora: ${appt.date} a las ${appt.time}`,
         `• Plan VIP: ${appt.isVip ? "Sí (Membresía $13/mes)" : "No"}`,
-        `• Total estimado: $${appt.total} USD`,
-        "• Autorización: Acepto las políticas de puntualidad, reprogramación y condiciones de Barber Estudio Roma."
-      ].filter(Boolean).join("\n");
+        `• Monto a pagar: $${appt.total} USD`,
+        `• Pago Móvil: ${state.settings.pmBank} · Tlf ${state.settings.pmPhone} · CI ${state.settings.pmCi}`,
+        appt.payRef ? `• Referencia/Nota: ${appt.payRef}` : null,
+        "• *Recomendación:* Adjunto el CAPTURE del Pago Móvil realizado previamente para apartar mi cita."
+      ].filter(Boolean).join("
+");
 
       const waNumber = state.settings.whatsapp.replace(/\D/g, "");
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(msgLines)}`;
       window.open(waUrl, "_blank");
-      showToast("Cita registrada. Abriendo WhatsApp...");
+      showToast("Solicitud registrada. Envía el capture del Pago Móvil en WhatsApp.");
     }
 
     function sendVipWhatsApp() {
       const name = document.getElementById("vipApplicantName").value.trim() || "Cliente interesado";
       const accepted = document.getElementById("acceptVipPolicy").checked;
       if (!accepted) {
-        showToast("Marca la casilla de aceptación de condiciones VIP.");
+        showToast("Marca la casilla de aceptación VIP y envío de capture.");
         return;
       }
       const vipCount = state.clients.filter(c => c.type === "vip").length;
       const msg = [
-        "*SOLICITUD MEMBRESÍA VIP — BARBER ESTUDIO ROMA*",
+        "*SOLICITUD MEMBRESÍA VIP + PAGO MÓVIL — BARBER ESTUDIO ROMA*",
         `• Nombre: ${name}`,
         `• Plan: Membresía VIP $13/mes (4 cortes al mes, lunes a jueves con previa cita en local)`,
+        `• Pago Móvil: ${state.settings.pmBank} · Tlf ${state.settings.pmPhone} · CI ${state.settings.pmCi}`,
         `• Cupos actuales ocupados: ${vipCount}/10`,
-        "• Autorización: Acepto las condiciones de la Membresía VIP."
-      ].join("\n");
+        "• Adjunto el CAPTURE del Pago Móvil realizado previamente."
+      ].join("
+");
 
       const waNumber = state.settings.whatsapp.replace(/\D/g, "");
       window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
@@ -1287,6 +1423,9 @@
     function saveStudioSettings(e) {
       e.preventDefault();
       state.settings.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "584246423914";
+      state.settings.pmBank = document.getElementById("cfgPmBank").value.trim() || "Banco de Venezuela";
+      state.settings.pmPhone = document.getElementById("cfgPmPhone").value.trim() || "04246424914";
+      state.settings.pmCi = document.getElementById("cfgPmCi").value.trim() || "19808932";
       state.settings.address = document.getElementById("cfgAddress").value.trim();
       state.settings.instagram = document.getElementById("cfgInstagram").value.trim();
       state.settings.tiktok = document.getElementById("cfgTiktok").value.trim();
@@ -1324,6 +1463,9 @@
     function renderAdmin() {
       if (!adminUnlocked) return;
       document.getElementById("cfgWhatsapp").value = state.settings.whatsapp;
+      document.getElementById("cfgPmBank").value = state.settings.pmBank;
+      document.getElementById("cfgPmPhone").value = state.settings.pmPhone;
+      document.getElementById("cfgPmCi").value = state.settings.pmCi;
       document.getElementById("cfgAddress").value = state.settings.address;
       document.getElementById("cfgInstagram").value = state.settings.instagram;
       document.getElementById("cfgTiktok").value = state.settings.tiktok;
@@ -1360,7 +1502,8 @@
             <div class="list-item">
               <div>
                 <strong>${escapeHtml(a.name)}</strong> · ${escapeHtml(a.service)} ($${a.total})
-                <div class="stat-sub">${a.date} ${a.time} · ${a.mode === "domicilio" ? "Domicilio: " + escapeHtml(a.address) : "En local"}</div>
+                <span class="badge ${a.status === "Confirmada" ? "badge-ok" : "badge-warn"}">${escapeHtml(a.status)}</span>
+                <div class="stat-sub">${a.date} ${a.time} · ${a.mode === "domicilio" ? "Domicilio: " + escapeHtml(a.address) : "En local"}${a.payRef ? " · Ref: " + escapeHtml(a.payRef) : ""}</div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn btn-secondary btn-sm" onclick="setApptStatus('${a.id}', 'Confirmada')">Confirmar</button>
@@ -1387,9 +1530,13 @@
       document.getElementById("statVipFree").textContent = `${vipFree} de 10`;
       document.getElementById("vipCounterBadge").textContent = `Cupos disponibles: ${vipFree} de 10`;
 
-      const pendingCount = state.appointments.filter(a => a.status === "Pendiente").length;
+      const pendingCount = state.appointments.filter(a => a.status !== "Completada" && a.status !== "Cancelada").length;
       document.getElementById("statCitasTotal").textContent = state.appointments.length;
       document.getElementById("statCitasPendientes").textContent = `${pendingCount} pendientes`;
+
+      document.getElementById("pmBankDisplay").textContent = state.settings.pmBank;
+      document.getElementById("pmPhoneDisplay").textContent = state.settings.pmPhone;
+      document.getElementById("pmCiDisplay").textContent = state.settings.pmCi;
 
       document.getElementById("homeGallery").innerHTML = state.cuts.slice(0, 3).map(renderCutCard).join("");
       document.getElementById("fullGallery").innerHTML = state.cuts.map(renderCutCard).join("");
@@ -1409,7 +1556,7 @@
                 <strong>${escapeHtml(a.name)}</strong> · ${escapeHtml(a.service)}
                 <div class="stat-sub">${a.date} · ${a.time} · ${a.mode === "domicilio" ? "Domicilio" : "Local"} ($${a.total})</div>
               </div>
-              <span class="badge ${a.status === "Confirmada" ? "badge-ok" : "badge-warn"}">${a.status}</span>
+              <span class="badge ${a.status === "Confirmada" ? "badge-ok" : "badge-warn"}">${escapeHtml(a.status)}</span>
             </div>
           `).join("")
         : `<p class="stat-sub">Aún no hay citas agendadas.</p>`;
