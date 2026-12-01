@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber Estudio Roma | Agenda, VIP y Fidelidad</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #151921;
+      --surface-2: #1d2330;
+      --border: #2a3242;
+      --text: #f3f5f8;
+      --muted: #9aa4b8;
+      --accent: #eab308;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 14, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      color: #0c0e12;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    main { max-width: 980px; margin: 0 auto; padding: 18px; }
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #181e2a 0%, #11151d 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 { font-size: 1.35rem; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.45rem; font-weight: 800; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .rate-banner {
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    h3.block-title {
+      font-size: 1.05rem;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .cut-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cut-card img { width: 100%; height: 175px; object-fit: cover; background: var(--surface-2); }
+    .cut-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cut-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .price-tag {
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #0c0e12; }
+    .btn-primary:hover { background: #facc15; }
+    .btn-whatsapp { background: #16a34a; color: #ffffff; }
+    .btn-whatsapp:hover { background: #15803d; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; }
+
+    .policy-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pm-box {
+      background: #131b29;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pm-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--info);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(154, 164, 184, 0.22);
+      font-size: 0.86rem;
+    }
+
+    .pm-row:last-of-type { border-bottom: none; }
+
+    .pm-alert {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde68a;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .pm-alert ul { padding-left: 16px; margin-top: 4px; }
+
+    .check-row { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 14px; font-size: 0.86rem; }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+
+    .summary-box {
+      background: #121824;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .fid-card {
+      background: linear-gradient(135deg, #1b2230, #12161f);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .fid-card.vip { border-color: rgba(234, 179, 8, 0.6); background: linear-gradient(135deg, #272110, #15171e); }
+
+    .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    .slots.vip-slots { grid-template-columns: repeat(4, 1fr); }
+
+    .slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .slot.marked { background: var(--accent); color: #0c0e12; border-style: solid; border-color: var(--accent); }
+    .slot.free-gift { border-color: var(--success); color: var(--success); font-size: 0.75rem; text-align: center; padding: 4px; }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .badge-warn { background: rgba(234, 179, 8, 0.16); color: #fde047; }
+    .badge-info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(12, 14, 18, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      z-index: 50;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">BR</div>
+      <div>
+        <h1>Barber Estudio Roma</h1>
+        <p>Estilo, precisión y agenda directa</p>
+      </div>
+    </div>
+    <div class="pill" id="vipHeaderPill">VIP: 0/10 cupos</div>
+  </header>
+
+  <main>
+    <section id="sec-inicio" class="section active">
+      <div class="hero">
+        <h2>Bienvenido a Barber Estudio Roma</h2>
+        <p>
+          Cortes desde <strong>$5</strong> (Solo Fade) y <strong>$7</strong> (Fade + Barba), citas en local o a domicilio,
+          y <strong>Membresía VIP de $13/mes</strong> (cupo limitado a 10 personas, 4 cortes al mes de lunes a jueves con previa cita; mensualidad a pagar los primeros 5 días de cada mes).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="goTab('citas')">Agendar cita ahora</button>
+          <button class="btn btn-secondary" onclick="goTab('vip')">Ver plan VIP ($13/mes)</button>
+          <button class="btn btn-secondary" onclick="goTab('admin')">Panel Admin</button>
+        </div>
+      </div>
+
+      <div class="rate-banner" id="homeRateBanner">
+        <div>
+          <strong style="color:var(--info);">Tasa USDT ($) del día:</strong>
+          <span id="homeRateValue">Cargando...</span>
+        </div>
+        <div id="homeRateEquiv" style="color:var(--muted);"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-label">Cupos Membresía VIP</div>
+          <div class="stat-value" id="statVipFree">10 de 10</div>
+          <div class="stat-sub" id="statVipBsSub">Máximo 10 miembros ($13/mes)</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Citas Registradas</div>
+          <div class="stat-value" id="statCitasTotal">0</div>
+          <div class="stat-sub" id="statCitasPendientes">0 pendientes</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Tarifas Base ($ / Bs.)</div>
+          <div class="stat-value">$5 / $7</div>
+          <div class="stat-sub" id="statRatesBsSub">Solo Fade $5 · Fade + Barba $7</div>
+        </div>
+      </div>
+
+      <h3 class="block-title">
+        <span>Cartelera Reciente</span>
+        <button class="btn btn-secondary btn-sm" onclick="goTab('cortes')">Ver todo</button>
+      </h3>
+      <div class="gallery-grid" id="homeGallery"></div>
+
+      <h3 class="block-title"><span>Redes Sociales y Contacto</span></h3>
+      <div class="card">
+        <p id="studioAddressText" style="color:var(--muted); font-size:0.9rem;"></p>
+        <div class="social-links" id="socialLinksContainer"></div>
+      </div>
+    </section>
+
+    <section id="sec-cortes" class="section">
+      <div class="hero">
+        <h2>Cartelera de Cortes y Servicios</h2>
+        <p>Revisa los estilos del estudio y agenda directo con confirmación por WhatsApp.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="cut-top">
+            <strong>Solo Fade</strong>
+            <span class="price-tag" id="cardPriceFade">$5</span>
+          </div>
+          <p class="stat-sub" style="margin-top:8px;">Degradado limpio, perfilado y acabado profesional en estudio.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="presetBooking('Solo Fade', 'local')">Agendar Solo Fade</button>
+        </div>
+        <div class="card">
+          <div class="cut-top">
+            <strong>Fade + Barba</strong>
+            <span class="price-tag" id="cardPriceBarba">$7</span>
+          </div>
+          <p class="stat-sub" style="margin-top:8px;">Corte degradado completo más arreglo, perfilado y diseño de barba.</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="presetBooking('Fade + Barba', 'local')">Agendar Fade + Barba</button>
+        </div>
+        <div class="card">
+          <div class="cut-top">
+            <strong>Cita a Domicilio</strong>
+            <span class="price-tag">Tarifa + Traslado</span>
+          </div>
+          <p class="stat-sub" style="margin-top:8px;">Atención en tu dirección previa coordinación de zona y horario.</p>
+          <button class="btn btn-secondary btn-sm" style="margin-top:12px;" onclick="presetBooking('Fade + Barba', 'domicilio')">Solicitar a Domicilio</button>
+        </div>
+      </div>
+
+      <h3 class="block-title"><span>Trabajos Realizados</span></h3>
+      <div class="gallery-grid" id="fullGallery"></div>
+    </section>
+    <section id="sec-citas" class="section">
+      <div class="hero">
+        <h2>Agenda de Citas y Pago Móvil Previo</h2>
+        <p>Para apartar tu turno debes pagar la cita antes de agendar y enviar el capture del pago por WhatsApp.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+            <label for="cliName">Nombre y apellido</label>
+            <input id="cliName" type="text" required placeholder="Ej. Carlos Pérez" />
+
+            <label for="cliPhone">Teléfono del cliente (opcional)</label>
+            <input id="cliPhone" type="text" placeholder="Ej. 0414-0000000" />
+
+            <label for="cliService">Servicio</label>
+            <select id="cliService" onchange="updateBookingPreview()">
+              <option value="Solo Fade" data-price="5">Solo Fade — $5</option>
+              <option value="Fade + Barba" data-price="7">Fade + Barba — $7</option>
+            </select>
+
+            <label for="cliMode">Modalidad de atención</label>
+            <select id="cliMode" onchange="toggleAddressField(); updateBookingPreview();">
+              <option value="local">En el local (Barber Estudio Roma)</option>
+              <option value="domicilio">A domicilio</option>
+            </select>
+
+            <div id="addressGroup" style="display:none;">
+              <label for="cliAddress">Dirección o punto de referencia (Citas a domicilio)</label>
+              <textarea id="cliAddress" rows="2" placeholder="Sector, calle, casa o referencia para el traslado..." oninput="updateBookingPreview()"></textarea>
+
+              <label for="cliExtraFee">Tarifa estimada de traslado / domicilio ($ USDT)</label>
+              <input id="cliExtraFee" type="number" min="0" step="1" value="3" oninput="updateBookingPreview()" />
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="cliDate">Fecha</label>
+                <input id="cliDate" type="date" required onchange="updateBookingPreview()" />
+              </div>
+              <div>
+                <label for="cliTime">Hora</label>
+                <select id="cliTime" onchange="updateBookingPreview()">
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:30">11:30</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:30">15:30</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:30">18:30</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="cliIsVip">¿Eres miembro VIP activo?</label>
+            <select id="cliIsVip" onchange="updateBookingPreview()">
+              <option value="no">No (Cliente estándar / Tarjeta 4+1 gratis)</option>
+              <option value="si">Sí (Membresía VIP $13/mes · 4 cortes/mes Lun–Jue)</option>
+            </select>
+
+            <div class="summary-box" id="pricePreviewBox"></div>
+
+            <div class="pm-box">
+              <div class="pm-title">
+                <span>Datos para Pago Móvil (Apartado de Cita)</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyPagoMovilData()">Copiar datos</button>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Banco:</span>
+                <strong id="pmBankDisplay">BANCO VENEZUELA</strong>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Teléfono:</span>
+                <strong id="pmPhoneDisplay">04246423914</strong>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Cédula (CI):</span>
+                <strong id="pmCiDisplay">19808932</strong>
+              </div>
+              <div class="pm-row">
+                <span style="color:var(--muted);">Tasa USDT del día:</span>
+                <strong id="pmRateDisplay">Bs. 0,00</strong>
+              </div>
+              <div class="pm-alert">
+                <strong>Condiciones obligatorias para apartar tu cita:</strong>
+                <ul>
+                  <li><strong>Pagar la cita antes de agendar:</strong> realiza primero el Pago Móvil según la tasa del día.</li>
+                  <li><strong>Enviar capture de pago al agendar la cita:</strong> adjunta el capture por WhatsApp al enviar tu reserva.</li>
+                  <li><strong>Cita paga y retraso del cliente:</strong> si la cita está paga y al cliente se le pasa la hora de su corte, <strong>debe esperar a que el estudio tenga un espacio disponible</strong>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <label for="cliPaymentRef">Referencia o nota del Pago Móvil (enviar capture del pago)</label>
+            <input id="cliPaymentRef" type="text" placeholder="Ej. Ref. 123456 · Enviaré el capture del pago por WhatsApp" />
+
+            <div class="check-row">
+              <input id="acceptCaptureSent" type="checkbox" required />
+              <label for="acceptCaptureSent" style="margin:0; color:var(--text);">
+                Confirmo que pagué la cita antes de agendar, <strong>enviaré el capture del pago al agendar</strong> por WhatsApp y acepto que, si se me pasa la hora de mi corte ya pagado, debo esperar a que el estudio tenga un espacio disponible.
+              </label>
+            </div>
+
+            <div class="policy-box">
+              <strong>Condiciones de autorización y servicio:</strong>
+              <br />• <strong>Pago previo y capture:</strong> debes pagar la cita antes de agendar y enviar el capture del pago al agendar la cita por WhatsApp.
+              <br />• <strong>Retraso en cita paga:</strong> si la cita está paga y se pasa la hora de tu corte, debes esperar a que el estudio tenga un espacio disponible.
+              <br />• Membresía VIP ($13/mes, cupo de 10 personas): aplica beneficio de 4 cortes al mes de <strong>lunes a jueves</strong> con previa cita en el local, y la mensualidad se paga los <strong>primeros 5 días de cada mes</strong>.
+            </div>
+
+            <div class="check-row">
+              <input id="acceptPolicy" type="checkbox" required />
+              <label for="acceptPolicy" style="margin:0; color:var(--text);">
+                Autorizo y acepto las políticas de cita, pago previo, envío de capture y condiciones de servicio de Barber Estudio Roma.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp" style="width:100%;">
+              Apartar cita y enviar capture por WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Citas Registradas</h3>
+          <p class="stat-sub" style="margin-bottom:12px;">
+            Las horas bloqueadas por administración o ya reservadas en la misma fecha/hora no se duplican. Recuerda enviar el capture del pago al agendar.
+          </p>
+          <div id="appointmentsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-vip" class="section">
+      <div class="hero">
+        <h2>Membresía VIP ($13/mes) y Tarjetas Virtuales</h2>
+        <p>
+          Cupo limitado a <strong>10 personas</strong> (4 cortes al mes de <strong>lunes a jueves</strong> con previa cita en el local; mensualidad a pagar los <strong>primeros 5 días de cada mes</strong>),
+          o acumula <strong>4 cortes regulares y el 5to es gratis</strong> con tu tarjeta virtual de fidelidad.
+        </p>
+        <div class="pill" id="vipCounterBadge">Cupos disponibles: 10 de 10</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Reglas del Plan VIP ($13 / mes)</h3>
+          <ul style="padding-left:18px; color:var(--muted); font-size:0.9rem; display:grid; gap:6px; margin-bottom:14px;">
+            <li>Mensualidad: <strong id="vipPriceText">$13 USDT</strong> (a pagar los <strong>primeros 5 días de cada mes</strong>).</li>
+            <li>Cupo máximo: <strong>10 miembros activos</strong>.</li>
+            <li>Beneficio: <strong>4 cortes al mes</strong> de <strong>lunes a jueves</strong> con previa cita.</li>
+            <li>Si agendas viernes, sábado o domingo, agotas tus 4 cortes del mes o pides domicilio, aplica la tarifa correspondiente.</li>
+          </ul>
+
+          <div class="pm-box" style="margin-bottom:12px;">
+            <div class="pm-title">
+              <span>Pago Móvil — Membresía VIP</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyPagoMovilData()">Copiar datos</button>
+            </div>
+            <div class="pm-row"><span style="color:var(--muted);">Banco:</span><strong>BANCO VENEZUELA</strong></div>
+            <div class="pm-row"><span style="color:var(--muted);">Teléfono:</span><strong>04246423914</strong></div>
+            <div class="pm-row"><span style="color:var(--muted);">CI:</span><strong>19808932</strong></div>
+            <div class="pm-row"><span style="color:var(--muted);">Tasa USDT / Mensualidad VIP:</span><strong id="vipBsRateSummary">Bs. 0,00</strong></div>
+            <div class="pm-alert">
+              Paga los <strong>primeros 5 días de cada mes</strong> (antes de agendar) y <strong>envía el capture del pago al agendar</strong> por WhatsApp. Si se pasa la hora de una cita paga, debes esperar a que el estudio tenga un espacio disponible.
+            </div>
+          </div>
+
+          <label for="vipApplicantName">Tu nombre para solicitar cupo VIP</label>
+          <input id="vipApplicantName" type="text" placeholder="Ej. Luis Martínez" />
+
+          <div class="check-row">
+            <input id="acceptVipPolicy" type="checkbox" />
+            <label for="acceptVipPolicy" style="margin:0; color:var(--text);">
+              Acepto pagar la mensualidad VIP ($13/mes) los <strong>primeros 5 días de cada mes</strong>, cumplir el cupo de 10 y 4 cortes Lun–Jue con previa cita, pagar antes de agendar y enviar el capture del pago por WhatsApp.
+            </label>
+          </div>
+
+          <button id="vipApplyBtn" class="btn btn-whatsapp" style="width:100%;" onclick="sendVipWhatsApp()">
+            Solicitar / Enviar Capture VIP por WhatsApp
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Consultar Mi Tarjeta Virtual</h3>
+          <p class="stat-sub" style="margin-bottom:10px;">
+            Escribe tu nombre o código de cliente registrado por el barbero para ver tus sellos 4+1 o tus cortes VIP del mes.
+          </p>
+          <div style="display:flex; gap:8px;">
+            <input id="loyaltySearchInput" type="text" placeholder="Nombre o código (ej. ROMA-01)" style="margin-bottom:0;" />
+            <button class="btn btn-primary" onclick="renderClientLookup()">Buscar</button>
+          </div>
+          <div id="loyaltyLookupResult" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <h3 class="block-title"><span>Tarjetas Virtuales Activas en el Estudio</span></h3>
+      <div class="grid-2" id="publicCardsGrid"></div>
+    </section>
+
+    <section id="sec-admin" class="section">
+      <div id="adminLockBox" class="card" style="max-width:420px; margin:20px auto;">
+        <h3 style="margin-bottom:6px;">Acceso Panel de Administración</h3>
+        <p class="stat-sub" style="margin-bottom:12px;">Introduce el PIN de administrador para gestionar cortes, citas, VIP, tasa USDT y tarjetas.</p>
+        <label for="adminPinInput">PIN de acceso</label>
+        <input id="adminPinInput" type="password" inputmode="numeric" placeholder="••••" />
+        <button class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">Entrar al Panel</button>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="hero" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>Panel de Administración</h2>
+            <p style="margin:0;">Control de cartelera, tasa USDT ($) en Bs., horarios bloqueados, Pago Móvil, cupos VIP y tarjetas.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="lockAdmin()">Cerrar sesión Admin</button>
+        </div>
+
+        <div class="rate-banner" id="adminRatePreview">
+          <div>
+            <strong style="color:var(--info);">Referencia actual en Bs. según tasa USDT:</strong>
+            <span id="adminRateText">1 USDT = Bs. 0,00</span>
+          </div>
+          <div id="adminRateAmounts" style="color:var(--text); font-weight:700;"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Publicar Nuevo Corte en Cartelera</h3>
+            <form onsubmit="addCutItem(event)">
+              <label for="newCutTitle">Nombre del estilo</label>
+              <input id="newCutTitle" type="text" required placeholder="Ej. Mid Fade + Textura" />
+
+              <label for="newCutPrice">Precio ($ USDT)</label>
+              <input id="newCutPrice" type="number" min="1" step="0.5" value="5" required />
+
+              <label for="newCutDesc">Descripción corta</label>
+              <input id="newCutDesc" type="text" placeholder="Ej. Degradado medio con navaja" />
+
+              <label for="newCutImage">URL de imagen o sube foto desde tu teléfono</label>
+              <input id="newCutImage" type="text" placeholder="https://... (opcional si subes archivo)" />
+              <input id="newCutFile" type="file" accept="image/*" />
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Agregar a cartelera</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Registrar / Actualizar Cliente VIP o 4+1</h3>
+            <form onsubmit="saveClientCard(event)">
+              <label for="admCliName">Nombre del cliente</label>
+              <input id="admCliName" type="text" required placeholder="Ej. José Rodríguez" />
+
+              <label for="admCliCode">Código de tarjeta</label>
+              <input id="admCliCode" type="text" required placeholder="Ej. ROMA-03" />
+
+              <label for="admCliType">Tipo de tarjeta</label>
+              <select id="admCliType">
+                <option value="standard">Tarjeta Fidelidad 4+1 Gratis</option>
+                <option value="vip">Membresía VIP ($13/mes · pago 1ros 5 días · 4 cortes Lun–Jue)</option>
+              </select>
+
+              <label for="admCliCount">Cortes acumulados / usados en el ciclo (0 a 4)</label>
+              <input id="admCliCount" type="number" min="0" max="4" value="0" />
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Guardar tarjeta virtual</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Bloquear Fecha / Hora</h3>
+            <form onsubmit="blockSlot(event)">
+              <label for="blkDate">Fecha</label>
+              <input id="blkDate" type="date" required />
+
+              <label for="blkTime">Hora a bloquear</label>
+              <select id="blkTime">
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:30">11:30</option>
+                <option value="14:00">14:00</option>
+                <option value="15:30">15:30</option>
+                <option value="17:00">17:00</option>
+                <option value="18:30">18:30</option>
+              </select>
+
+              <label for="blkReason">Motivo (opcional)</label>
+              <input id="blkReason" type="text" placeholder="Ej. Horario no disponible" />
+
+              <button type="submit" class="btn btn-secondary" style="width:100%;">Bloquear turno</button>
+            </form>
+            <div id="blockedSlotsList" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Ajustes del Estudio, Tasa USDT, Cupos VIP y Pago Móvil</h3>
+            <form onsubmit="saveStudioSettings(event)">
+              <label for="cfgUsdtRate">Tasa del día USDT ($ a Bs.)</label>
+              <input id="cfgUsdtRate" type="number" min="0.01" step="0.01" required oninput="previewAdminRate()" placeholder="Ej. 52.50" />
+
+              <label for="cfgVipEnabled">Cupos Membresía VIP</label>
+              <select id="cfgVipEnabled">
+                <option value="si">Habilitados (permitir nuevas solicitudes VIP)</option>
+                <option value="no">Deshabilitados (cupos VIP cerrados temporalmente)</option>
+              </select>
+
+              <label for="cfgWhatsapp">WhatsApp del estudio (con código país)</label>
+              <input id="cfgWhatsapp" type="text" required />
+
+              <label for="cfgPmBank">Banco Pago Móvil</label>
+              <input id="cfgPmBank" type="text" required />
+
+              <label for="cfgPmPhone">Teléfono Pago Móvil</label>
+              <input id="cfgPmPhone" type="text" required />
+
+              <label for="cfgPmCi">Cédula (CI) Pago Móvil</label>
+              <input id="cfgPmCi" type="text" required />
+
+              <label for="cfgAddress">Dirección / Horario visible</label>
+              <input id="cfgAddress" type="text" />
+
+              <label for="cfgInstagram">Enlace Instagram</label>
+              <input id="cfgInstagram" type="text" placeholder="https://instagram.com/..." />
+
+              <label for="cfgTiktok">Enlace TikTok</label>
+              <input id="cfgTiktok" type="text" placeholder="https://tiktok.com/@..." />
+
+              <label for="cfgPin">Cambiar PIN Admin</label>
+              <input id="cfgPin" type="text" maxlength="8" required />
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Guardar configuración y tasa</button>
+            </form>
+          </div>
+        </div>
+
+        <h3 class="block-title"><span>Gestión de Tarjetas Virtuales y Sellos</span></h3>
+        <div id="adminCardsList"></div>
+
+        <h3 class="block-title"><span>Gestión de Citas Registradas</span></h3>
+        <div id="adminAppointmentsList"></div>
+
+        <h3 class="block-title"><span>Gestionar Cartelera de Cortes</span></h3>
+        <div id="adminCutsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="inicio" onclick="goTab('inicio')"><span>🏠</span><span>Inicio</span></button>
+    <button class="nav-btn" data-tab="cortes" onclick="goTab('cortes')"><span>✂️</span><span>Cortes</span></button>
+    <button class="nav-btn" data-tab="citas" onclick="goTab('citas')"><span>📅</span><span>Citas</span></button>
+    <button class="nav-btn" data-tab="vip" onclick="goTab('vip')"><span>👑</span><span>VIP / 4+1</span></button>
+    <button class="nav-btn" data-tab="admin" onclick="goTab('admin')"><span>⚙️</span><span>Admin</span></button>
+  </nav>
+
+  <div class="toast" id="toastBox"></div>
+  <script>
+    const STORAGE_KEY = "barber_estudio_roma_v1";
+
+    const DEFAULT_DATA = {
+      settings: {
+        whatsapp: "584246423914",
+        pmBank: "BANCO VENEZUELA",
+        pmPhone: "04246423914",
+        pmCi: "19808932",
+        address: "Barber Estudio Roma · Atención en local y a domicilio previa cita",
+        instagram: "https://instagram.com/",
+        tiktok: "https://tiktok.com/",
+        pin: "1234",
+        vipEnabled: true,
+        usdtRate: 50
+      },
+      cuts: [
+        {
+          id: "cut-1",
+          title: "Low Fade Clásico",
+          price: 5,
+          desc: "Degradado bajo limpio con perfilado de contornos.",
+          image: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "cut-2",
+          title: "Mid Fade + Barba Completa",
+          price: 7,
+          desc: "Degradado medio con diseño y perfilado de barba a navaja.",
+          image: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "cut-3",
+          title: "High Fade Texturizado",
+          price: 5,
+          desc: "Laterales altos pulidos y textura superior con acabado mate.",
+          image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80"
+        }
+      ],
+      clients: [
+        { id: "cli-1", name: "Cliente Demo VIP", code: "ROMA-VIP1", type: "vip", count: 1 },
+        { id: "cli-2", name: "Cliente Demo Fidelidad", code: "ROMA-01", type: "standard", count: 3 }
+      ],
+      appointments: [],
+      blockedSlots: []
+    };
+
+    let state = loadState();
+    let adminUnlocked = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+          cuts: Array.isArray(parsed.cuts) ? parsed.cuts : DEFAULT_DATA.cuts,
+          clients: Array.isArray(parsed.clients) ? parsed.clients : DEFAULT_DATA.clients,
+          appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
+          blockedSlots: Array.isArray(parsed.blockedSlots) ? parsed.blockedSlots : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function getRate() {
+      const r = Number(state.settings.usdtRate);
+      return r > 0 ? r : 50;
+    }
+
+    function formatBs(usdAmount) {
+      const bs = Number(usdAmount || 0) * getRate();
+      return "Bs. " + bs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatRate() {
+      return "Bs. " + getRate().toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { box.style.display = "none"; }, 3000);
+    }
+
+    function copyPagoMovilData() {
+      const text = [
+        "Pago móvil",
+        "Tlf " + state.settings.pmPhone,
+        "CI: " + state.settings.pmCi,
+        state.settings.pmBank,
+        "Tasa USDT: " + formatRate()
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Datos de Pago Móvil y tasa copiados.");
+        }).catch(() => {
+          showToast(state.settings.pmBank + " | Tlf: " + state.settings.pmPhone + " | CI: " + state.settings.pmCi);
+        });
+      } else {
+        showToast(state.settings.pmBank + " | Tlf: " + state.settings.pmPhone + " | CI: " + state.settings.pmCi);
+      }
+    }
+
+    function goTab(tabName) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById("sec-" + tabName);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function presetBooking(serviceName, mode) {
+      goTab("citas");
+      document.getElementById("cliService").value = serviceName;
+      document.getElementById("cliMode").value = mode;
+      toggleAddressField();
+      updateBookingPreview();
+    }
+
+    function toggleAddressField() {
+      const mode = document.getElementById("cliMode").value;
+      document.getElementById("addressGroup").style.display = mode === "domicilio" ? "block" : "none";
+    }
+
+    function isMonToThu(dateStr) {
+      if (!dateStr) return false;
+      const parts = dateStr.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const day = dt.getDay();
+      return day >= 1 && day <= 4;
+    }
+
+    function calculateQuote() {
+      const svcEl = document.getElementById("cliService");
+      const service = svcEl.value;
+      const basePrice = Number(svcEl.options[svcEl.selectedIndex].dataset.price || 5);
+      const mode = document.getElementById("cliMode").value;
+      const extraFee = mode === "domicilio" ? Math.max(0, Number(document.getElementById("cliExtraFee").value || 0)) : 0;
+      const dateStr = document.getElementById("cliDate").value;
+      const isVip = document.getElementById("cliIsVip").value === "si";
+
+      let total = basePrice + extraFee;
+      let note = "Pagar la cita antes de agendar y enviar el capture del pago por WhatsApp.";
+
+      if (isVip) {
+        if (mode === "local" && isMonToThu(dateStr)) {
+          total = 0;
+          note = "Cubierto por Membresía VIP ($13/mes · pago los primeros 5 días · Lun–Jue en local, máx. 4 cortes/mes).";
+        } else if (mode === "domicilio" && isMonToThu(dateStr)) {
+          total = extraFee;
+          note = "Corte cubierto por VIP (Lun–Jue), aplica traslado a domicilio (" + formatBs(extraFee) + " / $" + extraFee + ") por Pago Móvil; enviar capture.";
+        } else {
+          note = "Viernes a domingo no entra en beneficio VIP Lun–Jue; pagar antes de agendar y enviar capture.";
+        }
+      }
+      return { service, basePrice, mode, extraFee, total, note, isVip };
+    }
+
+    function updateBookingPreview() {
+      const q = calculateQuote();
+      document.getElementById("pricePreviewBox").innerHTML =
+        "<strong>Resumen estimado:</strong> " + q.service + " (" + (q.mode === "domicilio" ? "A domicilio" : "En local") + ")<br/>" +
+        "<strong>Total a pagar por Pago Móvil:</strong> " + formatBs(q.total) + " ($" + q.total + " USDT · Tasa: " + formatRate() + ")<br/>" +
+        "<span style='color:var(--muted); font-size:0.82rem;'>" + q.note + "</span>";
+    }
+
+    function isSlotTaken(dateStr, timeStr) {
+      const blocked = state.blockedSlots.some(b => b.date === dateStr && b.time === timeStr);
+      const booked = state.appointments.some(a => a.date === dateStr && a.time === timeStr && a.status !== "Cancelada");
+      return blocked || booked;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("cliName").value.trim();
+      const phone = document.getElementById("cliPhone").value.trim();
+      const date = document.getElementById("cliDate").value;
+      const time = document.getElementById("cliTime").value;
+      const address = document.getElementById("cliAddress").value.trim();
+      let payRef = document.getElementById("cliPaymentRef").value.trim();
+      const captureConfirmed = document.getElementById("acceptCaptureSent").checked;
+      const accepted = document.getElementById("acceptPolicy").checked;
+
+      if (!captureConfirmed || !accepted) {
+        showToast("Debes confirmar el pago previo, envío de capture y condiciones de retraso.");
+        return;
+      }
+
+      if (isSlotTaken(date, time)) {
+        showToast("Ese horario ya está ocupado o bloqueado. Elige otra hora.");
+        return;
+      }
+
+      const q = calculateQuote();
+      if (q.mode === "domicilio" && !address) {
+        showToast("Escribe tu dirección para la cita a domicilio.");
+        return;
+      }
+
+      if (!payRef.toLowerCase().includes("capture")) {
+        payRef = payRef ? payRef + " · Enviar capture del pago" : "Enviar capture del pago al agendar";
+      }
+
+      const appt = {
+        id: "appt-" + Date.now(),
+        name,
+        phone,
+        service: q.service,
+        mode: q.mode,
+        address: q.mode === "domicilio" ? address : "Local Barber Estudio Roma",
+        date,
+        time,
+        isVip: q.isVip,
+        total: q.total,
+        totalBs: formatBs(q.total),
+        payRef,
+        status: "Pendiente capture"
+      };
+
+      state.appointments.unshift(appt);
+      saveState();
+
+      const msgLines = [
+        "*APARTADO DE CITA + PAGO MÓVIL — BARBER ESTUDIO ROMA*",
+        "• Cliente: " + appt.name,
+        appt.phone ? "• Teléfono: " + appt.phone : null,
+        "• Servicio: " + appt.service,
+        "• Modalidad: " + (appt.mode === "domicilio" ? "A domicilio" : "En local"),
+        appt.mode === "domicilio" ? "• Dirección: " + appt.address : null,
+        "• Fecha y hora: " + appt.date + " a las " + appt.time,
+        "• Plan VIP: " + (appt.isVip ? "Sí (Membresía $13/mes · pago 1ros 5 días)" : "No"),
+        "• Monto a pagar: " + formatBs(appt.total) + " ($" + appt.total + " USDT · Tasa: " + formatRate() + ")",
+        "• Pago móvil: Tlf " + state.settings.pmPhone + " · CI: " + state.settings.pmCi + " · " + state.settings.pmBank,
+        "• Nota/Ref: " + appt.payRef,
+        "• Condiciones: Pagar la cita antes de agendar, enviar CAPTURE DEL PAGO al agendar la cita y, si se pasa la hora de mi cita paga, esperar a que el estudio tenga un espacio disponible."
+      ].filter(Boolean).join("\n");
+
+      const waNumber = state.settings.whatsapp.replace(/\D/g, "");
+      window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(msgLines), "_blank");
+      showToast("Cita registrada. Envía ahora el capture del pago por WhatsApp.");
+    }
+
+    function sendVipWhatsApp() {
+      if (state.settings.vipEnabled === false) {
+        showToast("Los cupos VIP están deshabilitados temporalmente por administración.");
+        return;
+      }
+      const vipCount = state.clients.filter(c => c.type === "vip").length;
+      if (vipCount >= 10) {
+        showToast("Los 10 cupos VIP están ocupados en este momento.");
+        return;
+      }
+      const name = document.getElementById("vipApplicantName").value.trim() || "Cliente interesado";
+      if (!document.getElementById("acceptVipPolicy").checked) {
+        showToast("Marca la casilla de aceptación VIP y envío de capture.");
+        return;
+      }
+      const msg = [
+        "*SOLICITUD MEMBRESÍA VIP + PAGO MÓVIL — BARBER ESTUDIO ROMA*",
+        "• Nombre: " + name,
+        "• Plan: Membresía VIP $13/mes (" + formatBs(13) + " a tasa " + formatRate() + ") · Pago los primeros 5 días de cada mes · 4 cortes al mes Lun–Jue con previa cita en local",
+        "• Pago móvil: Tlf " + state.settings.pmPhone + " · CI: " + state.settings.pmCi + " · " + state.settings.pmBank,
+        "• Cupos ocupados: " + vipCount + "/10",
+        "• Condiciones: Pagar antes de agendar, enviar CAPTURE DEL PAGO al agendar y esperar espacio disponible si se pasa la hora de una cita paga."
+      ].join("\n");
+
+      const waNumber = state.settings.whatsapp.replace(/\D/g, "");
+      window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderCardVisual(cli) {
+      const isVip = cli.type === "vip";
+      const count = Math.min(4, Math.max(0, Number(cli.count || 0)));
+      let slotsHtml = "";
+      if (isVip) {
+        for (let i = 1; i <= 4; i++) {
+          slotsHtml += "<div class='slot " + (i <= count ? "marked" : "") + "'>" + (i <= count ? "USADO" : "VIP " + i) + "</div>";
+        }
+      } else {
+        for (let i = 1; i <= 4; i++) {
+          slotsHtml += "<div class='slot " + (i <= count ? "marked" : "") + "'>" + (i <= count ? "✓" : i) + "</div>";
+        }
+        slotsHtml += "<div class='slot free-gift " + (count >= 4 ? "marked" : "") + "'>" + (count >= 4 ? "¡5TO GRATIS!" : "5° GRATIS") + "</div>";
+      }
+      return "<div class='fid-card " + (isVip ? "vip" : "") + "'>" +
+        "<div class='cut-top'><div><strong>" + escapeHtml(cli.name) + "</strong><div class='stat-sub'>Código: " + escapeHtml(cli.code) + "</div></div>" +
+        "<span class='badge " + (isVip ? "badge-warn" : "badge-info") + "'>" + (isVip ? "MEMBRESÍA VIP ($13/mes)" : "TARJETA 4+1 GRATIS") + "</span></div>" +
+        "<div class='stat-sub' style='margin-top:8px;'>" + (isVip ? "Cortes usados este mes (Lun–Jue): <strong>" + count + " de 4</strong> · Pago 1ros 5 días" : "Sellos acumulados: <strong>" + count + " de 4</strong>") + "</div>" +
+        "<div class='slots " + (isVip ? "vip-slots" : "") + "'>" + slotsHtml + "</div></div>";
+    }
+
+    function renderClientLookup() {
+      const q = document.getElementById("loyaltySearchInput").value.trim().toLowerCase();
+      const box = document.getElementById("loyaltyLookupResult");
+      if (!q) { box.innerHTML = "<p class='stat-sub'>Escribe tu nombre o código para consultar.</p>"; return; }
+      const found = state.clients.filter(c => c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+      box.innerHTML = found.length ? found.map(renderCardVisual).join("") : "<p class='stat-sub'>No se encontró ningún cliente.</p>";
+    }
+
+    function unlockAdmin() {
+      if (document.getElementById("adminPinInput").value.trim() === state.settings.pin) {
+        adminUnlocked = true;
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        document.getElementById("adminPinInput").value = "";
+        renderAdmin();
+        showToast("Panel de administración desbloqueado.");
+      } else {
+        showToast("PIN incorrecto.");
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      document.getElementById("adminLockBox").style.display = "block";
+      document.getElementById("adminDashboard").style.display = "none";
+    }
+
+    function addCutItem(e) {
+      e.preventDefault();
+      const title = document.getElementById("newCutTitle").value.trim();
+      const price = Number(document.getElementById("newCutPrice").value || 5);
+      const desc = document.getElementById("newCutDesc").value.trim();
+      const urlInput = document.getElementById("newCutImage").value.trim();
+      const fileInput = document.getElementById("newCutFile");
+
+      const finishSave = (imgSrc) => {
+        state.cuts.unshift({
+          id: "cut-" + Date.now(),
+          title,
+          price,
+          desc: desc || "Corte realizado en Barber Estudio Roma.",
+          image: imgSrc || "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80"
+        });
+        saveState();
+        e.target.reset();
+        showToast("Corte publicado en cartelera.");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => finishSave(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finishSave(urlInput);
+      }
+    }
+
+    function deleteCut(id) { state.cuts = state.cuts.filter(c => c.id !== id); saveState(); showToast("Corte eliminado."); }
+
+    function saveClientCard(e) {
+      e.preventDefault();
+      const name = document.getElementById("admCliName").value.trim();
+      const code = document.getElementById("admCliCode").value.trim().toUpperCase();
+      const type = document.getElementById("admCliType").value;
+      const count = Math.min(4, Math.max(0, Number(document.getElementById("admCliCount").value || 0)));
+      const existingIdx = state.clients.findIndex(c => c.code.toUpperCase() === code);
+      const vipCount = state.clients.filter((c, idx) => c.type === "vip" && idx !== existingIdx).length;
+      if (type === "vip" && vipCount >= 10) { showToast("Cupo máximo VIP alcanzado (10 de 10)."); return; }
+      if (existingIdx >= 0) { state.clients[existingIdx] = { ...state.clients[existingIdx], name, code, type, count }; }
+      else { state.clients.unshift({ id: "cli-" + Date.now(), name, code, type, count }); }
+      saveState();
+      e.target.reset();
+      showToast("Tarjeta virtual guardada.");
+    }
+
+    function stepClientCount(id, delta) {
+      const cli = state.clients.find(c => c.id === id);
+      if (!cli) return;
+      let next = Number(cli.count || 0) + delta;
+      if (next > 4) next = 0;
+      if (next < 0) next = 0;
+      cli.count = next;
+      saveState();
+    }
+
+    function deleteClientCard(id) { state.clients = state.clients.filter(c => c.id !== id); saveState(); showToast("Tarjeta eliminada."); }
+
+    function blockSlot(e) {
+      e.preventDefault();
+      const date = document.getElementById("blkDate").value;
+      const time = document.getElementById("blkTime").value;
+      const reason = document.getElementById("blkReason").value.trim() || "Bloqueado por administración";
+      if (!date) return;
+      state.blockedSlots.unshift({ id: "blk-" + Date.now(), date, time, reason });
+      saveState();
+      e.target.reset();
+      showToast("Horario bloqueado.");
+    }
+
+    function removeBlockedSlot(id) { state.blockedSlots = state.blockedSlots.filter(b => b.id !== id); saveState(); showToast("Horario liberado."); }
+    function setApptStatus(id, status) { const a = state.appointments.find(x => x.id === id); if (a) { a.status = status; saveState(); showToast("Estado actualizado."); } }
+    function deleteAppt(id) { state.appointments = state.appointments.filter(a => a.id !== id); saveState(); showToast("Cita eliminada."); }
+
+    function previewAdminRate() {
+      const inp = document.getElementById("cfgUsdtRate");
+      const r = inp && Number(inp.value) > 0 ? Number(inp.value) : getRate();
+      document.getElementById("adminRateText").textContent = "1 USDT = Bs. " + r.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("adminRateAmounts").textContent =
+        "Fade $5 = Bs. " + (5 * r).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        " · Barba $7 = Bs. " + (7 * r).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        " · VIP $13 = Bs. " + (13 * r).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function saveStudioSettings(e) {
+      e.preventDefault();
+      const rateVal = Number(document.getElementById("cfgUsdtRate").value);
+      state.settings.usdtRate = rateVal > 0 ? rateVal : getRate();
+      state.settings.vipEnabled = document.getElementById("cfgVipEnabled").value === "si";
+      state.settings.whatsapp = document.getElementById("cfgWhatsapp").value.trim() || "584246423914";
+      state.settings.pmBank = document.getElementById("cfgPmBank").value.trim() || "BANCO VENEZUELA";
+      state.settings.pmPhone = document.getElementById("cfgPmPhone").value.trim() || "04246423914";
+      state.settings.pmCi = document.getElementById("cfgPmCi").value.trim() || "19808932";
+      state.settings.address = document.getElementById("cfgAddress").value.trim();
+      state.settings.instagram = document.getElementById("cfgInstagram").value.trim();
+      state.settings.pin = document.getElementById("cfgPin").value.trim() || "1234";
+      saveState();
+      showToast("Configuración y tasa USDT guardadas.");
+    }
+
+    function renderCutCard(cut) {
+      return "<div class='cut-card'><img src='" + escapeHtml(cut.image) + "' alt='" + escapeHtml(cut.title) + "' loading='lazy' />" +
+        "<div class='cut-body'><div class='cut-top'><strong>" + escapeHtml(cut.title) + "</strong><span class='price-tag'>$" + cut.price + " · " + formatBs(cut.price) + "</span></div>" +
+        "<p class='stat-sub'>" + escapeHtml(cut.desc) + "</p>" +
+        "<button class='btn btn-primary btn-sm' style='margin-top:auto;' onclick=\"presetBooking('" + (cut.price >= 7 ? "Fade + Barba" : "Solo Fade") + "', 'local')\">Agendar este estilo</button></div></div>";
+    }
+
+    function renderAdmin() {
+      if (!adminUnlocked) return;
+      document.getElementById("cfgUsdtRate").value = getRate();
+      document.getElementById("cfgVipEnabled").value = state.settings.vipEnabled !== false ? "si" : "no";
+      document.getElementById("cfgWhatsapp").value = state.settings.whatsapp;
+      document.getElementById("cfgPmBank").value = state.settings.pmBank;
+      document.getElementById("cfgPmPhone").value = state.settings.pmPhone;
+      document.getElementById("cfgPmCi").value = state.settings.pmCi;
+      document.getElementById("cfgAddress").value = state.settings.address;
+      document.getElementById("cfgInstagram").value = state.settings.instagram;
+      document.getElementById("cfgTiktok").value = state.settings.tiktok;
+      document.getElementById("cfgPin").value = state.settings.pin;
+      previewAdminRate();
+
+      document.getElementById("blockedSlotsList").innerHTML = state.blockedSlots.length
+        ? state.blockedSlots.map(b => "<div class='list-item'><div><strong>" + b.date + " · " + b.time + "</strong><div class='stat-sub'>" + escapeHtml(b.reason) + "</div></div><button class='btn btn-danger btn-sm' onclick=\"removeBlockedSlot('" + b.id + "')\">Liberar</button></div>").join("")
+        : "<p class='stat-sub'>No hay turnos bloqueados.</p>";
+
+      document.getElementById("adminCardsList").innerHTML = state.clients.length
+        ? state.clients.map(c => "<div class='list-item'><div><strong>" + escapeHtml(c.name) + "</strong> (" + escapeHtml(c.code) + ") <span class='badge " + (c.type === "vip" ? "badge-warn" : "badge-info") + "'>" + (c.type === "vip" ? "VIP" : "4+1") + "</span><div class='stat-sub'>Progreso: " + c.count + "/4</div></div><div style='display:flex; gap:6px; flex-wrap:wrap;'><button class='btn btn-primary btn-sm' onclick=\"stepClientCount('" + c.id + "', 1)\">+1</button><button class='btn btn-secondary btn-sm' onclick=\"stepClientCount('" + c.id + "', -1)\">-1</button><button class='btn btn-danger btn-sm' onclick=\"deleteClientCard('" + c.id + "')\">Borrar</button></div></div>").join("")
+        : "<p class='stat-sub'>Sin tarjetas registradas.</p>";
+
+      document.getElementById("adminAppointmentsList").innerHTML = state.appointments.length
+        ? state.appointments.map(a => "<div class='list-item'><div><strong>" + escapeHtml(a.name) + "</strong> · " + escapeHtml(a.service) + " ($" + a.total + " / " + formatBs(a.total) + ") <span class='badge " + (a.status === "Confirmada" ? "badge-ok" : "badge-warn") + "'>" + escapeHtml(a.status) + "</span><div class='stat-sub'>" + a.date + " " + a.time + " · " + (a.mode === "domicilio" ? "Domicilio: " + escapeHtml(a.address) : "En local") + " · Nota: " + escapeHtml(a.payRef || "Enviar capture del pago") + "</div></div><div style='display:flex; gap:6px; flex-wrap:wrap;'><button class='btn btn-secondary btn-sm' onclick=\"setApptStatus('" + a.id + "', 'Confirmada')\">Confirmar</button><button class='btn btn-secondary btn-sm' onclick=\"setApptStatus('" + a.id + "', 'Completada')\">Completar</button><button class='btn btn-danger btn-sm' onclick=\"deleteAppt('" + a.id + "')\">Eliminar</button></div></div>").join("")
+        : "<p class='stat-sub'>No hay citas registradas.</p>";
+
+      document.getElementById("adminCutsList").innerHTML = state.cuts.map(c => "<div class='list-item'><div><strong>" + escapeHtml(c.title) + "</strong> — $" + c.price + " (" + formatBs(c.price) + ")</div><button class='btn btn-danger btn-sm' onclick=\"deleteCut('" + c.id + "')\">Eliminar</button></div>").join("");
+    }
+
+    function renderAll() {
+      const vipEnabled = state.settings.vipEnabled !== false;
+      const vipUsed = state.clients.filter(c => c.type === "vip").length;
+      const vipFree = vipEnabled ? Math.max(0, 10 - vipUsed) : 0;
+
+      document.getElementById("vipHeaderPill").textContent = vipEnabled ? "VIP: " + vipUsed + "/10 cupos" : "VIP: Cerrado";
+      document.getElementById("statVipFree").textContent = vipEnabled ? vipFree + " de 10" : "Cerrado";
+      document.getElementById("statVipBsSub").textContent = "VIP $13/mes = " + formatBs(13) + " · Pago 1ros 5 días";
+      document.getElementById("vipCounterBadge").textContent = vipEnabled
+        ? "Cupos disponibles: " + vipFree + " de 10 · Mensualidad: " + formatBs(13) + " ($13/mes)"
+        : "Cupos VIP deshabilitados temporalmente por administración";
+
+      document.getElementById("homeRateValue").textContent = "1 USDT = " + formatRate();
+      document.getElementById("homeRateEquiv").textContent =
+        "Fade $5 = " + formatBs(5) + " · Barba $7 = " + formatBs(7) + " · VIP $13 = " + formatBs(13);
+      document.getElementById("statRatesBsSub").textContent =
+        "Fade " + formatBs(5) + " · Barba " + formatBs(7);
+
+      const pFade = document.getElementById("cardPriceFade");
+      const pBarba = document.getElementById("cardPriceBarba");
+      if (pFade) pFade.textContent = "$5 · " + formatBs(5);
+      if (pBarba) pBarba.textContent = "$7 · " + formatBs(7);
+
+      const vipPriceText = document.getElementById("vipPriceText");
+      const vipBsSummary = document.getElementById("vipBsRateSummary");
+      if (vipPriceText) vipPriceText.textContent = "$13 USDT (" + formatBs(13) + ")";
+      if (vipBsSummary) vipBsSummary.textContent = formatRate() + " · Total VIP: " + formatBs(13);
+
+      const vipBtn = document.getElementById("vipApplyBtn");
+      if (vipBtn) {
+        const disabled = !vipEnabled || vipFree <= 0;
+        vipBtn.disabled = disabled;
+        vipBtn.style.opacity = disabled ? "0.55" : "1";
+        vipBtn.textContent = !vipEnabled
+          ? "Cupos VIP deshabilitados por ahora"
+          : (vipFree <= 0 ? "Cupos VIP agotados (10/10)" : "Solicitar / Enviar Capture VIP por WhatsApp");
+      }
+
+      const pendingCount = state.appointments.filter(a => a.status !== "Completada" && a.status !== "Cancelada").length;
+      document.getElementById("statCitasTotal").textContent = state.appointments.length;
+      document.getElementById("statCitasPendientes").textContent = pendingCount + " pendientes";
+
+      document.getElementById("pmBankDisplay").textContent = state.settings.pmBank;
+      document.getElementById("pmPhoneDisplay").textContent = state.settings.pmPhone;
+      document.getElementById("pmCiDisplay").textContent = state.settings.pmCi;
+      document.getElementById("pmRateDisplay").textContent = formatRate();
+
+      document.getElementById("homeGallery").innerHTML = state.cuts.slice(0, 3).map(renderCutCard).join("");
+      document.getElementById("fullGallery").innerHTML = state.cuts.map(renderCutCard).join("");
+
+      document.getElementById("studioAddressText").textContent = state.settings.address;
+      const waNum = state.settings.whatsapp.replace(/\D/g, "");
+      document.getElementById("socialLinksContainer").innerHTML =
+        "<a class='btn btn-whatsapp btn-sm' href='https://wa.me/" + waNum + "' target='_blank' rel='noopener'>WhatsApp +" + waNum + "</a>" +
+        (state.settings.instagram ? "<a class='btn btn-secondary btn-sm' href='" + escapeHtml(state.settings.instagram) + "' target='_blank' rel='noopener'>Instagram</a>" : "") +
+        (state.settings.tiktok ? "<a class='btn btn-secondary btn-sm' href='" + escapeHtml(state.settings.tiktok) + "' target='_blank' rel='noopener'>TikTok</a>" : "");
+
+      document.getElementById("appointmentsList").innerHTML = state.appointments.length
+        ? state.appointments.map(a => "<div class='list-item'><div><strong>" + escapeHtml(a.name) + "</strong> · " + escapeHtml(a.service) + "<div class='stat-sub'>" + a.date + " · " + a.time + " · " + (a.mode === "domicilio" ? "Domicilio" : "Local") + " ($" + a.total + " / " + formatBs(a.total) + ") · " + escapeHtml(a.payRef || "Enviar capture del pago") + "</div></div><span class='badge " + (a.status === "Confirmada" ? "badge-ok" : "badge-warn") + "'>" + escapeHtml(a.status) + "</span></div>").join("")
+        : "<p class='stat-sub'>Aún no hay citas agendadas.</p>";
+
+      document.getElementById("publicCardsGrid").innerHTML = state.clients.map(renderCardVisual).join("");
+      updateBookingPreview();
+      renderAdmin();
+    }
+
+    (function init() {
+      const today = new Date().toISOString().split("T")[0];
+      const dateInput = document.getElementById("cliDate");
+      if (dateInput && !dateInput.value) dateInput.value = today;
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
